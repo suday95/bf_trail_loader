@@ -1,0 +1,254 @@
+{
+    "totalCount": 571,
+    "studies": [
+        {
+            "protocolSection": {
+                "identificationModule": {
+                    "nctId": "NCT00665626",
+                    "briefTitle": "Efficacy and Safety Study of R935788 Tablets to Treat Rheumatoid Arthritis (Taski-3)"
+                },
+                "statusModule": {
+                    "overallStatus": "COMPLETED",
+                    "startDateStruct": {
+                        "date": "2008-05"
+                    },
+                    "completionDateStruct": {
+                        "date": "2009-06"
+                    },
+                    "lastUpdatePostDateStruct": {
+                        "date": "2017-05-01"
+                    }
+                },
+                "sponsorCollaboratorsModule": {
+                    "leadSponsor": {
+                        "name": "Rigel Pharmaceuticals",
+                        "class": "INDUSTRY"
+                    }
+                },
+                "conditionsModule": {
+                    "conditions": [
+                        "Rheumatoid Arthritis"
+                    ]
+                },
+                "designModule": {
+                    "phases": [
+                        "PHASE2"
+                    ],
+                    "enrollmentInfo": {
+                        "count": 219
+                    }
+                }
+            },
+            "derivedSection": {
+                "conditionBrowseModule": {
+                    "meshes": [
+                        {
+                            "term": "Arthritis, Rheumatoid"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "protocolSection": {
+                "identificationModule": {
+                    "nctId": "NCT05604885",
+                    "briefTitle": "A Dose-range Study of the Safety and Efficacy of Treatment in Adult Rheumatoid Arthritis Patients With an Inadequate Response to Methotrexate"
+                },
+                "statusModule": {
+                    "overallStatus": "COMPLETED",
+                    "startDateStruct": {
+                        "date": "2022-11-30"
+                    },
+                    "completionDateStruct": {
+                        "date": "2023-08-28"
+                    },
+                    "lastUpdatePostDateStruct": {
+                        "date": "2024-11-06"
+                    }
+                },
+                "sponsorCollaboratorsModule": {
+                    "leadSponsor": {
+                        "name": "SynAct Pharma Aps",
+                        "class": "INDUSTRY"
+                    },
+                    "collaborators": [
+                        {
+                            "name": "NBCD A/S"
+                        }
+                    ]
+                },
+                "conditionsModule": {
+                    "conditions": [
+                        "Rheumatoid Arthritis"
+                    ]
+                },
+                "designModule": {
+                    "phases": [
+                        "PHASE2"
+                    ],
+                    "enrollmentInfo": {
+                        "count": 125
+                    }
+                }
+            },
+            "derivedSection": {
+                "conditionBrowseModule": {
+                    "meshes": [
+                        {
+                            "term": "Arthritis, Rheumatoid"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "protocolSection": {
+                "identificationModule": {
+                    "nctId": "NCT01561313",
+                    "briefTitle": "Crossover Study of Safety and Tolerability of Two Formulations of Adalimumab."
+                },
+                "statusModule": {
+                    "overallStatus": "COMPLETED",
+                    "startDateStruct": {
+                        "date": "2012-03"
+                    },
+                    "completionDateStruct": {
+                        "date": "2012-11"
+                    },
+                    "lastUpdatePostDateStruct": {
+                        "date": "2014-02-20"
+                    }
+                },
+                "sponsorCollaboratorsModule": {
+                    "leadSponsor": {
+                        "name": "AbbVie (prior sponsor, Abbott)",
+                        "class": "INDUSTRY"
+                    }
+                },
+                "conditionsModule": {
+                    "conditions": [
+                        "Rheumatoid Arthritis"
+                    ]
+                },
+                "designModule": {
+                    "phases": [
+                        "PHASE2"
+                    ],
+                    "enrollmentInfo": {
+                        "count": 64
+                    }
+                }
+            },
+            "derivedSection": {
+                "conditionBrowseModule": {
+                    "meshes": [
+                        {
+                            "term": "Arthritis, Rheumatoid"
+                        },
+                        {
+                            "term": "Pain"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "protocolSection": {
+                "identificationModule": {
+                    "nctId": "NCT02251210",
+                    "briefTitle": "Efficacy and Safety of BIIL 284 BS in Adult Patients With Active Rheumatoid Arthritis"
+                },
+                "statusModule": {
+                    "overallStatus": "COMPLETED",
+                    "startDateStruct": {
+                        "date": "2001-05"
+                    },
+                    "lastUpdatePostDateStruct": {
+                        "date": "2014-09-29"
+                    }
+                },
+                "sponsorCollaboratorsModule": {
+                    "leadSponsor": {
+                        "name": "Boehringer Ingelheim",
+                        "class": "INDUSTRY"
+                    }
+                },
+                "conditionsModule": {
+                    "conditions": [
+                        "Arthritis, Rheumatoid"
+                    ]
+                },
+                "designModule": {
+                    "phases": [
+                        "PHASE2"
+                    ],
+                    "enrollmentInfo": {
+                        "count": 404
+                    }
+                }
+            },
+            "derivedSection": {
+                "conditionBrowseModule": {
+                    "meshes": [
+                        {
+                            "term": "Arthritis, Rheumatoid"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "protocolSection": {
+                "identificationModule": {
+                    "nctId": "NCT02882087",
+                    "briefTitle": "A Study of the Efficacy and Safety of TACI-antibody Fusion Protein Injection (RC18) in Subjects With Inadequate Response to TNF-α Antagonists Due to Treat Moderate and Severe Rheumatoid Arthritis"
+                },
+                "statusModule": {
+                    "overallStatus": "TERMINATED",
+                    "startDateStruct": {
+                        "date": "2015-10"
+                    },
+                    "completionDateStruct": {
+                        "date": "2019-02-25"
+                    },
+                    "lastUpdatePostDateStruct": {
+                        "date": "2019-04-03"
+                    }
+                },
+                "sponsorCollaboratorsModule": {
+                    "leadSponsor": {
+                        "name": "RemeGen Co., Ltd.",
+                        "class": "INDUSTRY"
+                    }
+                },
+                "conditionsModule": {
+                    "conditions": [
+                        "Moderate and Severe Rheumatoid Arthritis"
+                    ]
+                },
+                "designModule": {
+                    "phases": [
+                        "PHASE2"
+                    ],
+                    "enrollmentInfo": {
+                        "count": 60
+                    }
+                }
+            },
+            "derivedSection": {
+                "conditionBrowseModule": {
+                    "meshes": [
+                        {
+                            "term": "Lymphoma, Follicular"
+                        },
+                        {
+                            "term": "Arthritis, Rheumatoid"
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "nextPageToken": "ZVNj7o2Elu8o3lp9Vc2uuLb-mpOQJJxtY_ms3_g"
+}

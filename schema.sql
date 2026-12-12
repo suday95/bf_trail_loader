@@ -20,7 +20,3 @@ CREATE TABLE IF NOT EXISTS trial_conditions (
   PRIMARY KEY (nct_id, condition)
 );
 
--- lookups by status / sponsor / condition
-CREATE INDEX IF NOT EXISTS trials_status_idx  ON trials (overall_status);
-CREATE INDEX IF NOT EXISTS trials_sponsor_idx ON trials (lead_sponsor);
-CREATE INDEX IF NOT EXISTS trial_conditions_condition_idx ON trial_conditions (condition);

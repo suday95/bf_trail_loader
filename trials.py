@@ -112,3 +112,48 @@ def sync(conn, studies):
             )
             counts["updated" if old else "inserted"] += 1
     return counts
+
+import argparse
+
+
+def query(conn, condition=None, phase=None, status=None, sponsor=None):
+    sql = "SELECT nct_id, overall_status, lead_sponsor, title FROM trials t WHERE 1=1"
+    args = []
+    if condition:
+        sql += """ AND EXISTS (SELECT 1 FROM trial_conditions c
+                               WHERE c.nct_id = t.nct_id AND c.condition LIKE ?)"""
+        args.append(f"%{condition}%")
+    if phase:
+        sql += " AND t.phase = ?"
+        args.append(phase.upper())
+    if status:
+        sql += " AND t.overall_status = ?"
+        args.append(status.upper().replace(" ", "_"))  # "not yet recruiting" -> NOT_YET_RECRUITING
+    if sponsor:
+        sql += " AND t.lead_sponsor LIKE ?"
+        args.append(f"%{sponsor}%")
+    sql += " ORDER BY t.last_update_post_date DESC"
+    return conn.execute(sql, args).fetchall()
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Phase 2 rheumatoid arthritis trials from ClinicalTrials.gov")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("sync", help="fetch from the API and upsert into trials.db")
+    q = sub.add_parser("query", help="search stored trials")
+    for f in ("condition", "phase", "status", "sponsor"):
+        q.add_argument(f"--{f}")
+    a = ap.parse_args()
+
+    conn = connect()
+    if a.cmd == "sync":
+        print(sync(conn, list(fetch_all())))
+    else:
+        rows = query(conn, a.condition, a.phase, a.status, a.sponsor)
+        for nct, status, sponsor, title in rows:
+            print(f"{nct} | {status} | {sponsor} | {title[:70]}")
+        print(f"{len(rows)} trials")
+
+
+if __name__ == "__main__":
+    main()

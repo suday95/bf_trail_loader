@@ -1,10 +1,10 @@
+import argparse
+import json
 import sqlite3
+import time
+import urllib.parse
+import urllib.request
 from pathlib import Path
-import json 
-import time 
-import urllib.error 
-import urllib.parse 
-import urllib.request 
 
 API_URL = "https://clinicaltrials.gov/api/v2/studies"
 QUERY = {
@@ -35,10 +35,10 @@ def fetch_page(params, retries = 3):
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 return json.load(resp)
-        except urllib.error.URLError:
+        except OSError:  # URLError, HTTPError and read timeouts are all OSError subclasses
             if attempt == retries-1:
-                raise 
-            time.sleep(2**attempt) 
+                raise
+            time.sleep(2**attempt)
 
 
 def fetch_all():
@@ -48,8 +48,8 @@ def fetch_all():
         yield from page.get("studies", [])
         token = page.get("nextPageToken")
         if not token:
-            return 
-        params["pageToken"] = token 
+            return
+        params["pageToken"] = token
 
 UPSERT_TRIAL = """
 INSERT INTO trials (nct_id, title, overall_status, phase, lead_sponsor, lead_sponsor_class,
@@ -113,8 +113,6 @@ def sync(conn, studies):
             counts["updated" if old else "inserted"] += 1
     return counts
 
-import argparse
-
 
 def query(conn, condition=None, phase=None, status=None, sponsor=None):
     sql = "SELECT nct_id, overall_status, lead_sponsor, title FROM trials t WHERE 1=1"
@@ -151,7 +149,7 @@ def main():
     else:
         rows = query(conn, a.condition, a.phase, a.status, a.sponsor)
         for nct, status, sponsor, title in rows:
-            print(f"{nct} | {status} | {sponsor} | {title[:70]}")
+            print(f"{nct} | {status} | {sponsor} | {(title or '')[:70]}")
         print(f"{len(rows)} trials")
 
 

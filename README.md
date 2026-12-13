@@ -218,7 +218,9 @@ Queries use case-insensitive partial matching instead.
 `test_trials.py` runs against an in-memory database using `samples/study.json`:
 
 - syncing the same data twice inserts nothing new, and row counts in both tables stay the same;
-- a changed trial is updated in place, not duplicated.
+- a changed trial is updated in place, not duplicated;
+- a trial with two matching conditions is returned once by `--condition` (the JOIN bug can't come back);
+- input like `x' OR '1'='1` returns no rows instead of changing the query.
 
 Checked by hand while building: API counts (676 → 571 → 459), re-sync idempotency on live data,
 the update path, the JOIN fan-out (485 vs 452), the SQL-injection probe, and `EXPLAIN QUERY PLAN`.

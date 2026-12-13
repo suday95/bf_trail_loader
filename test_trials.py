@@ -39,6 +39,21 @@ class SyncTest(unittest.TestCase):
             "SELECT overall_status FROM trials WHERE nct_id = ?", (nct,)).fetchone()[0]
         self.assertEqual(status, "TEST_STATUS")
 
+    def test_condition_filter_returns_each_trial_once(self):
+        two_conditions = copy.deepcopy(SAMPLE)
+        two_conditions[0]["protocolSection"]["conditionsModule"]["conditions"] = [
+            "Rheumatoid Arthritis", "Psoriatic Arthritis"]  # both match "arthritis"
+        trials.sync(self.conn, two_conditions)
+
+        ids = [row[0] for row in trials.query(self.conn, condition="arthritis")]
+
+        self.assertEqual(len(ids), len(set(ids)))  # a JOIN would list the first trial twice
+        self.assertEqual(len(ids), len(SAMPLE))
+
+    def test_user_input_cannot_change_the_query(self):
+        trials.sync(self.conn, SAMPLE)
+        self.assertEqual(trials.query(self.conn, sponsor="x' OR '1'='1"), [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,4 +1,4 @@
--- Postgres schema for ClinicalTrials.gov trials (phase 2 filter)
+-- SQLite schema for Phase 2 rheumatoid arthritis trials from ClinicalTrials.gov
 
 CREATE TABLE IF NOT EXISTS trials (
   nct_id                 TEXT PRIMARY KEY,
@@ -10,8 +10,8 @@ CREATE TABLE IF NOT EXISTS trials (
   start_date             TEXT,          -- as given by the API; precision varies (YYYY-MM or YYYY-MM-DD)
   completion_date        TEXT,          -- nullable
   enrollment             INTEGER,
-  last_update_post_date  TEXT,          -- compared on re-sync to detect changes
-  raw_json               JSONB NOT NULL -- full API record
+  last_update_post_date  TEXT,          -- informational; change detection compares raw_json
+  raw_json               TEXT NOT NULL  -- API record as fetched (requested fields only, sorted keys)
 );
 
 CREATE TABLE IF NOT EXISTS trial_conditions (
@@ -19,4 +19,3 @@ CREATE TABLE IF NOT EXISTS trial_conditions (
   condition  TEXT NOT NULL,
   PRIMARY KEY (nct_id, condition)
 );
-
